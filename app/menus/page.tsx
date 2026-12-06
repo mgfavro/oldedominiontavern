@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const MENUS: { title: string; note: string; href: string }[] = [
-  { title: "All Day Menu", note: "Starters, handhelds, entrées & more", href: "/all-day-menu.pdf" },
+  { title: "Dinner Menu", note: "Starters, entrées, handhelds & more", href: "/all-day-menu.pdf" },
   { title: "Brunch Menu", note: "Served on weekends", href: "/brunch-menu.pdf" },
   { title: "Drink Menu", note: "Cocktails, beer, wine & spirits", href: "/drink-menu.pdf" },
 ];
