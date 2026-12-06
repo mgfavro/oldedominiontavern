@@ -101,7 +101,7 @@ export default function Nav() {
               <NavLink key={item.label} item={item} />
             ))}
           </div>
-          <div className="flex shrink-0 flex-col items-stretch gap-1">
+          <div className="flex shrink-0 translate-x-6 flex-col items-stretch gap-1">
             {sideNav.map((item) => (
               <NavLink key={item.label} item={item} className={joinClass} />
             ))}
