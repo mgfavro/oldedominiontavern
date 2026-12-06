@@ -52,6 +52,30 @@ export default function ReservationsPage() {
           </div>
         </Reveal>
       </section>
+
+      <section className="mx-auto max-w-[1240px] px-6 pb-20 md:px-8 md:pb-24">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {RESERVATION_PHOTOS.map((photo, i) => (
+            <Reveal key={photo.src} delay={(i % 3) * 70}>
+              <div className="aspect-[3/4] overflow-hidden border border-line bg-char2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
+
+const RESERVATION_PHOTOS: { src: string; alt: string }[] = [
+  { src: "/patio-holiday.jpg", alt: "String-lit patio with holiday décor at Olde Dominion Tavern" },
+  { src: "/dining-window.jpg", alt: "Dining room table set by the windows" },
+  { src: "/fireplace.jpg", alt: "Cozy fireplace and leather seating inside the tavern" },
+];
