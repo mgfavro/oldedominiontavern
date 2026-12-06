@@ -68,6 +68,10 @@ export const GALLERY: { src: string; alt: string }[] = [
   { src: "/burger2.jpg", alt: "Tavern burger" },
   { src: "/crab-cakes.jpg", alt: "Crab cakes" },
   { src: "/eggsbenedict2.jpg", alt: "Eggs Benedict" },
+  { src: "/brunch-spread.jpg", alt: "Weekend brunch spread with pancakes, Benedict, and French toast" },
+  { src: "/ode-to-kentucky.jpg", alt: "Ode to Kentucky mural in the dining room" },
+  { src: "/brunch-table.jpg", alt: "Brunch table with pancakes, Benedict, and chicken and waffles" },
+  { src: "/french-toast.jpg", alt: "French toast topped with fresh berries" },
 ];
 
 /** Hours — PLACEHOLDER. Replace with the real schedule. */
