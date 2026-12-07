@@ -41,7 +41,7 @@ export const LOGO = {
 /** Hero / feature imagery — local files in /public. */
 export const IMG = {
   hero: "/odt.png",
-  menus: "/steak.jpg",
+  menus: "/brunch-table.jpg",
   events: "/buttersteak.jpg",
   farmvan: "/farmvan.jpeg",
   gallery: "/frenchonion.jpg",
