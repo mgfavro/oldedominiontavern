@@ -5,7 +5,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import { IMG } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Join Our Newsletter",
+  title: "Weekly Newsletter",
   description:
     "Sign up for the Olde Dominion Tavern newsletter in Haymarket, VA — specials, events, and what's new at the tavern, sent straight to your inbox.",
 };
@@ -15,7 +15,7 @@ export default function NewsletterPage() {
     <main>
       <PageHero
         eyebrow="Stay in Touch"
-        title="Join Our Newsletter"
+        title="Weekly Newsletter"
         subtitle="Specials, events, and what's new at the tavern — sent straight to your inbox."
         image={IMG.newsletter}
       />

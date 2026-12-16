@@ -29,7 +29,7 @@ export const nav: { label: string; href: string; external?: boolean }[] = [
   { label: "Farm Van", href: "/farm-van" },
   { label: "Dog of the Month", href: "/dog-of-the-month" },
   { label: "Join Our Team", href: "/careers" },
-  { label: "Join Our Newsletter", href: "/newsletter" },
+  { label: "Weekly Newsletter", href: "/newsletter" },
 ];
 
 /** Brand marks (in /public). White wordmark for the dark nav/footer. */

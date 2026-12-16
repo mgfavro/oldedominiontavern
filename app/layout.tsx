@@ -3,6 +3,7 @@ import { Cinzel, Montserrat } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import NewsletterCTA from "@/components/NewsletterCTA";
 import { site } from "@/lib/site";
 
 // Display: Cinzel — the all-caps serif used across oldedominiontavern.com.
@@ -74,6 +75,7 @@ export default function RootLayout({
         />
         <Nav />
         {children}
+        <NewsletterCTA />
         <Footer />
       </body>
     </html>
