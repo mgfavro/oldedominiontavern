@@ -7,7 +7,7 @@ import { IMG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Weekly Newsletter",
   description:
-    "Sign up for the Olde Dominion Tavern newsletter in Haymarket, VA — specials, events, and what's new at the tavern, sent straight to your inbox.",
+    "Sign up for the Olde Dominion Tavern weekly newsletter in Haymarket, VA — get a $10 gift card, plus specials, events, and what's new at the tavern, sent straight to your inbox.",
 };
 
 export default function NewsletterPage() {
@@ -16,7 +16,7 @@ export default function NewsletterPage() {
       <PageHero
         eyebrow="Stay in Touch"
         title="Weekly Newsletter"
-        subtitle="Specials, events, and what's new at the tavern — sent straight to your inbox."
+        subtitle="$10 gift card for signing up, plus first look at specials and upcoming events — straight to your inbox!"
         image={IMG.newsletter}
       />
 
@@ -29,9 +29,11 @@ export default function NewsletterPage() {
             Get the latest from the tavern
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-center font-sans text-[18px] font-light leading-relaxed text-parchdim">
-            Be the first to hear about new menu items, weekend specials, live
-            events, and neighborhood news. Fill in your name, email, and
-            birthday below and we&apos;ll keep you in the loop.
+            Sign up and we&apos;ll send you a{" "}
+            <span className="font-medium text-parchment">$10 gift card</span> —
+            plus a first look at new menu items, weekend specials, live events,
+            and neighborhood news. Fill in your name, email, and birthday below
+            and we&apos;ll keep you in the loop.
           </p>
         </Reveal>
 

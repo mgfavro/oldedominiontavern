@@ -42,11 +42,19 @@ export default function NewsletterForm() {
     return (
       <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 border border-line bg-white px-6 py-16 text-center">
         <h3 className="font-display text-[clamp(22px,3vw,32px)] font-light text-brass">
-          You&apos;re in.
+          Thank you for signing up!
         </h3>
-        <p className="font-sans text-[15px] font-light text-parchdim">
-          Thanks for signing up — we&apos;ll send news, specials, and events
-          your way.
+        <p className="mx-auto max-w-md font-sans text-[15px] font-light leading-relaxed text-parchdim">
+          You should receive a $10 gift card via email within 3 business days.
+          If you haven&apos;t received your gift card, please check your spam or
+          email us at{" "}
+          <a
+            href="mailto:connect@oldedominiontavern.com"
+            className="font-medium text-brass underline underline-offset-2"
+          >
+            connect@oldedominiontavern.com
+          </a>
+          .
         </p>
       </div>
     );
