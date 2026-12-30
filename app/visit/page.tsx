@@ -1,23 +1,45 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerSummary from "@/components/AnswerSummary";
+import FaqSection from "@/components/FaqSection";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import { PAGE_SUMMARIES, VISIT_FAQ } from "@/lib/faq";
 import { site, IMG, HOURS } from "@/lib/site";
+import {
+  PAGE_BREADCRUMBS,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  pageMetadata,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Visit",
+export const metadata: Metadata = pageMetadata({
+  title: "Visit & Hours in Haymarket, VA",
   description: `Find Olde Dominion Tavern at ${site.address.line1}, ${site.address.line2}. Hours, directions, and contact.`,
-};
+  path: "/visit",
+  image: {
+    url: IMG.visit,
+    width: 1350,
+    height: 980,
+    alt: "Pan-seared salmon served over a salad at Olde Dominion Tavern",
+  },
+});
 
 export default function VisitPage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={faqJsonLd(VISIT_FAQ)} />
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.visit])} />
       <PageHero
         eyebrow="Find Us"
         title="Visit the Tavern"
         subtitle="In the heart of Dominion Valley. Walk-ins welcome — first come, first served."
         image={IMG.visit}
+        imageAlt="Pan-seared salmon served over a salad at Olde Dominion Tavern"
       />
+
+      <AnswerSummary>{PAGE_SUMMARIES.visit}</AnswerSummary>
 
       <section className="mx-auto grid max-w-[1240px] gap-16 px-6 py-20 md:grid-cols-2 md:px-8 md:py-24">
         {/* details */}
@@ -84,6 +106,8 @@ export default function VisitPage() {
           </div>
         </Reveal>
       </section>
+
+      <FaqSection items={VISIT_FAQ} />
     </main>
   );
 }

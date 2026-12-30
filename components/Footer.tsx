@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, nav, HOURS, LOGO } from "@/lib/site";
+import { site, nav, HOURS, LOGO, IMG_SIZE } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -11,6 +11,8 @@ export default function Footer() {
           <img
             src={LOGO.white}
             alt="Olde Dominion Tavern"
+            width={IMG_SIZE[LOGO.white]?.width}
+            height={IMG_SIZE[LOGO.white]?.height}
             className="h-11 w-auto"
           />
           <p className="mt-4 font-sans text-[14px] leading-relaxed text-white/70">
@@ -27,7 +29,7 @@ export default function Footer() {
         </div>
 
         {/* explore */}
-        <div>
+        <nav aria-label="Explore">
           <div className="label mb-4 text-white/60">Explore</div>
           <ul className="space-y-2.5">
             {nav
@@ -51,10 +53,10 @@ export default function Footer() {
               </Link>
             </li>
           </ul>
-        </div>
+        </nav>
 
         {/* order & reserve */}
-        <div>
+        <nav aria-label="Order and visit">
           <div className="label mb-4 text-white/60">Order &amp; Visit</div>
           <ul className="space-y-2.5">
             <li>
@@ -76,7 +78,7 @@ export default function Footer() {
               </a>
             </li>
           </ul>
-        </div>
+        </nav>
 
         {/* hours */}
         <div>

@@ -1,24 +1,46 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerSummary from "@/components/AnswerSummary";
+import FaqSection from "@/components/FaqSection";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { site, IMG } from "@/lib/site";
+import { PAGE_SUMMARIES, RESERVATIONS_FAQ } from "@/lib/faq";
+import { site, IMG, IMG_SIZE } from "@/lib/site";
+import {
+  PAGE_BREADCRUMBS,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  pageMetadata,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Reservations",
+export const metadata: Metadata = pageMetadata({
+  title: "Seating & Reservations",
   description:
     "Olde Dominion Tavern seats guests first come, first served. Groups of 9 or more can email for group booking.",
-};
+  path: "/reservations",
+  image: {
+    url: IMG.visit,
+    width: 1350,
+    height: 980,
+    alt: "Pan-seared salmon served over a salad at Olde Dominion Tavern",
+  },
+});
 
 export default function ReservationsPage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={faqJsonLd(RESERVATIONS_FAQ)} />
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.reservations])} />
       <PageHero
         eyebrow="Seating"
         title="Reservations"
         subtitle="Walk-ins welcome. Here's how we seat our guests."
         image={IMG.visit}
+        imageAlt="Pan-seared salmon served over a salad at Olde Dominion Tavern"
       />
+
+      <AnswerSummary>{PAGE_SUMMARIES.reservations}</AnswerSummary>
 
       <section className="mx-auto max-w-[720px] px-6 py-20 text-center md:px-8 md:py-24">
         <Reveal>
@@ -62,6 +84,8 @@ export default function ReservationsPage() {
                 <img
                   src={photo.src}
                   alt={photo.alt}
+                  width={IMG_SIZE[photo.src]?.width}
+                  height={IMG_SIZE[photo.src]?.height}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
@@ -70,6 +94,8 @@ export default function ReservationsPage() {
           ))}
         </div>
       </section>
+
+      <FaqSection items={RESERVATIONS_FAQ} heading="Seating questions" />
     </main>
   );
 }

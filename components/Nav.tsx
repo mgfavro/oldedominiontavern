@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { site, nav, LOGO } from "@/lib/site";
+import { site, nav, LOGO, IMG_SIZE } from "@/lib/site";
 import { InstagramBadge, FacebookBadge } from "@/components/SocialIcons";
 
 const linkClass =
@@ -86,6 +86,8 @@ export default function Nav() {
             <img
               src={LOGO.white}
               alt="Olde Dominion Tavern"
+              width={IMG_SIZE[LOGO.white]?.width}
+              height={IMG_SIZE[LOGO.white]?.height}
               className="w-[280px] max-w-full"
             />
           </Link>
@@ -112,9 +114,12 @@ export default function Nav() {
       {/* mobile bar */}
       <div className="flex items-center justify-between px-6 py-3 lg:hidden">
         <button
+          type="button"
           onClick={() => setOpen(true)}
           className="text-white"
           aria-label="Open menu"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
         >
           <svg
             viewBox="0 0 24 24"
@@ -123,6 +128,7 @@ export default function Nav() {
             fill="none"
             stroke="currentColor"
             strokeWidth="1.6"
+            aria-hidden="true"
           >
             <line x1="3" y1="7" x2="21" y2="7" />
             <line x1="3" y1="12" x2="21" y2="12" />
@@ -135,6 +141,8 @@ export default function Nav() {
           <img
             src={LOGO.white}
             alt="Olde Dominion Tavern"
+            width={IMG_SIZE[LOGO.white]?.width}
+            height={IMG_SIZE[LOGO.white]?.height}
             className="w-[170px]"
           />
         </Link>
@@ -146,15 +154,21 @@ export default function Nav() {
 
       {/* mobile menu overlay */}
       {open && (
-        <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-brass lg:hidden">
+        <div
+          id="mobile-menu"
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-brass lg:hidden"
+        >
           <div className="flex items-center justify-between border-b border-white/15 px-6 py-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={LOGO.white}
               alt="Olde Dominion Tavern"
+              width={IMG_SIZE[LOGO.white]?.width}
+              height={IMG_SIZE[LOGO.white]?.height}
               className="w-[170px]"
             />
             <button
+              type="button"
               onClick={() => setOpen(false)}
               className="text-white"
               aria-label="Close menu"
@@ -166,6 +180,7 @@ export default function Nav() {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.6"
+                aria-hidden="true"
               >
                 <line x1="5" y1="5" x2="19" y2="19" />
                 <line x1="19" y1="5" x2="5" y2="19" />
@@ -173,7 +188,7 @@ export default function Nav() {
             </button>
           </div>
 
-          <div className="flex flex-col px-6 py-4">
+          <nav aria-label="Mobile" className="flex flex-col px-6 py-4">
             <div className="flex flex-col">
               {nav.map((n) =>
                 n.external ? (
@@ -203,7 +218,7 @@ export default function Nav() {
             <div className="mt-8 flex items-center gap-4">
               <SocialLinks size="h-10 w-10" />
             </div>
-          </div>
+          </nav>
         </div>
       )}
     </header>

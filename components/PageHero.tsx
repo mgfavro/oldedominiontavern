@@ -1,8 +1,11 @@
+import { IMG_SIZE } from "@/lib/site";
+
 type PageHeroProps = {
   eyebrow: string;
   title: React.ReactNode;
   subtitle?: string;
   image: string;
+  imageAlt: string;
 };
 
 export default function PageHero({
@@ -10,12 +13,21 @@ export default function PageHero({
   title,
   subtitle,
   image,
+  imageAlt,
 }: PageHeroProps) {
+  const size = IMG_SIZE[image];
+
   return (
     <header className="relative overflow-hidden border-b border-line">
       <div className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image} alt="" className="h-full w-full object-cover" />
+        <img
+          src={image}
+          alt={imageAlt}
+          width={size?.width}
+          height={size?.height}
+          className="h-full w-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/55 to-void" />
       </div>
 

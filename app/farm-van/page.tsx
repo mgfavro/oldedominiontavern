@@ -1,23 +1,34 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import VendorForm from "@/components/VendorForm";
 import { IMG } from "@/lib/site";
+import { PAGE_BREADCRUMBS, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Farm Van",
+export const metadata: Metadata = pageMetadata({
+  title: "Farm Van Patio Bar",
   description:
     "Our vintage Farm Van is parked right outside the tavern, serving drinks from the bar menu alongside a rotating lineup of local vendors — the patio experience, elevated.",
-};
+  path: "/farm-van",
+  image: {
+    url: IMG.farmvan,
+    width: 676,
+    height: 695,
+    alt: "The Olde Dominion Farm Van parked on the patio",
+  },
+});
 
 export default function FarmVanPage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.farmVan])} />
       <PageHero
         eyebrow="The Patio Experience, Elevated"
         title="The Farm Van"
         subtitle="A vintage van parked right outside the tavern — pouring drinks from our bar menu alongside a rotating lineup of local vendors."
         image={IMG.farmvan}
+        imageAlt="The Olde Dominion Farm Van parked on the patio"
       />
 
       {/* intro */}

@@ -1,18 +1,37 @@
 import type { Metadata } from "next";
+import AnswerSummary from "@/components/AnswerSummary";
+import FaqSection from "@/components/FaqSection";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import BookEventForm from "@/components/BookEventForm";
+import { EVENTS_FAQ, PAGE_SUMMARIES } from "@/lib/faq";
 import { IMG, EVENT_TYPES } from "@/lib/site";
+import {
+  PAGE_BREADCRUMBS,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  pageMetadata,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Groups & Events",
+export const metadata: Metadata = pageMetadata({
+  title: "Groups & Private Events",
   description:
     "Host your next celebration at Olde Dominion Tavern in Haymarket, VA. Private party room for birthdays, corporate dinners, showers, and holiday parties.",
-};
+  path: "/events",
+  image: {
+    url: IMG.events,
+    width: 1169,
+    height: 980,
+    alt: "Seared steak topped with herb butter at Olde Dominion Tavern",
+  },
+});
 
 export default function EventsPage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={faqJsonLd(EVENTS_FAQ)} />
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.events])} />
       <PageHero
         eyebrow="Gather"
         title={
@@ -23,7 +42,10 @@ export default function EventsPage() {
         }
         subtitle="A private room, a scratch kitchen, and a team that handles the details — so you can enjoy your own party."
         image={IMG.events}
+        imageAlt="Seared steak topped with herb butter at Olde Dominion Tavern"
       />
+
+      <AnswerSummary>{PAGE_SUMMARIES.events}</AnswerSummary>
 
       <section className="mx-auto grid max-w-[1240px] gap-16 px-6 py-20 md:grid-cols-2 md:px-8 md:py-24">
         <Reveal>
@@ -95,6 +117,8 @@ export default function EventsPage() {
           </Reveal>
         </div>
       </section>
+
+      <FaqSection items={EVENTS_FAQ} heading="Event questions" />
     </main>
   );
 }

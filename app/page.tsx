@@ -1,18 +1,30 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SocialFeed from "@/components/SocialFeed";
-import { site, IMG, MARQUEE, FOOD_CATEGORIES } from "@/lib/site";
+import { site, IMG, IMG_SIZE, MARQUEE, FOOD_CATEGORIES } from "@/lib/site";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function Home() {
   return (
-    <main>
+    <main id="main-content">
       {/* HERO */}
       <header className="relative overflow-hidden">
         <div className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={IMG.hero}
-            alt="The dining room and bar at Olde Dominion Tavern"
+            alt="Olde Dominion Tavern storefront in Haymarket, Virginia"
+            width={IMG_SIZE[IMG.hero]?.width}
+            height={IMG_SIZE[IMG.hero]?.height}
+            fetchPriority="high"
             className="h-full w-full object-cover brightness-[0.85]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-void" />
@@ -58,9 +70,19 @@ export default function Home() {
       {/* MARQUEE */}
       <div className="overflow-hidden border-y border-line bg-char py-4">
         <div className="flex w-max animate-marquee">
-          {[...MARQUEE, ...MARQUEE].map((m, i) => (
+          {MARQUEE.map((m) => (
             <span
-              key={i}
+              key={m}
+              className="mx-6 font-display text-[22px] tracking-[0.06em] text-parchdim"
+            >
+              {m}
+              <span className="mx-4 text-brass">◆</span>
+            </span>
+          ))}
+          {MARQUEE.map((m) => (
+            <span
+              key={`${m}-repeat`}
+              aria-hidden="true"
               className="mx-6 font-display text-[22px] tracking-[0.06em] text-parchdim"
             >
               {m}
@@ -140,7 +162,10 @@ export default function Home() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={IMG.events}
-                alt="Private party room"
+                alt="Seared steak topped with herb butter"
+                width={IMG_SIZE[IMG.events]?.width}
+                height={IMG_SIZE[IMG.events]?.height}
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-void/90 via-void/35 to-transparent" />
@@ -170,7 +195,10 @@ export default function Home() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={IMG.farmvan}
-                alt="The Farm Van on the patio"
+                alt="The Olde Dominion Farm Van parked on the patio"
+                width={IMG_SIZE[IMG.farmvan]?.width}
+                height={IMG_SIZE[IMG.farmvan]?.height}
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-void/90 via-void/35 to-transparent" />
