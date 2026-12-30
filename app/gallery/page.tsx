@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import GalleryGrid from "@/components/GalleryGrid";
 import { IMG, GALLERY } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import { PAGE_BREADCRUMBS, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Photo Gallery",
@@ -20,6 +21,7 @@ export const metadata: Metadata = pageMetadata({
 export default function GalleryPage() {
   return (
     <main id="main-content">
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.gallery])} />
       <PageHero
         eyebrow="A Look Inside"
         title="Gallery"

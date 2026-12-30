@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import NewsletterForm from "@/components/NewsletterForm";
 import { IMG } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import { PAGE_BREADCRUMBS, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Weekly Newsletter",
@@ -21,6 +22,7 @@ export const metadata: Metadata = pageMetadata({
 export default function NewsletterPage() {
   return (
     <main id="main-content">
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.newsletter])} />
       <PageHero
         eyebrow="Stay in Touch"
         title="Weekly Newsletter"

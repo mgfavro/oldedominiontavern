@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import AnswerSummary from "@/components/AnswerSummary";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import { PAGE_SUMMARIES } from "@/lib/faq";
 import { site, IMG } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import { PAGE_BREADCRUMBS, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Dinner, Brunch & Drink Menus",
@@ -26,6 +29,7 @@ const MENUS: { title: string; note: string; href: string }[] = [
 export default function MenusPage() {
   return (
     <main id="main-content">
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.menus])} />
       <PageHero
         eyebrow="From the Kitchen"
         title="Our Menus"
@@ -33,6 +37,8 @@ export default function MenusPage() {
         image={IMG.menus}
         imageAlt="Brunch table with pancakes, Benedict, and chicken and waffles"
       />
+
+      <AnswerSummary>{PAGE_SUMMARIES.menus}</AnswerSummary>
 
       <section className="mx-auto max-w-[1000px] px-6 py-20 md:px-8 md:py-24">
         <div className="grid gap-6 md:grid-cols-3">

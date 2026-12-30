@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import VendorForm from "@/components/VendorForm";
 import { IMG } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import { PAGE_BREADCRUMBS, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Farm Van Patio Bar",
@@ -21,6 +22,7 @@ export const metadata: Metadata = pageMetadata({
 export default function FarmVanPage() {
   return (
     <main id="main-content">
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.farmVan])} />
       <PageHero
         eyebrow="The Patio Experience, Elevated"
         title="The Farm Van"

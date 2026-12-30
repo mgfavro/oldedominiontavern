@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { FaqItem } from "@/lib/faq";
 import { HOURS, site } from "@/lib/site";
 
 /** Canonical production origin. Apex oldedominiontavern.com redirects here. */
@@ -146,3 +147,72 @@ export function siteJsonLd() {
     ],
   };
 }
+
+export function faqJsonLd(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function breadcrumbJsonLd(
+  crumbs: { name: string; path: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: crumb.path === "/" ? SITE_URL : `${SITE_URL}${crumb.path}`,
+    })),
+  };
+}
+
+export const PAGE_BREADCRUMBS = {
+  visit: [
+    { name: "Home", path: "/" },
+    { name: "Visit", path: "/visit" },
+  ],
+  reservations: [
+    { name: "Home", path: "/" },
+    { name: "Reservations", path: "/reservations" },
+  ],
+  menus: [
+    { name: "Home", path: "/" },
+    { name: "Menus", path: "/menus" },
+  ],
+  events: [
+    { name: "Home", path: "/" },
+    { name: "Groups & Events", path: "/events" },
+  ],
+  gallery: [
+    { name: "Home", path: "/" },
+    { name: "Gallery", path: "/gallery" },
+  ],
+  farmVan: [
+    { name: "Home", path: "/" },
+    { name: "Farm Van", path: "/farm-van" },
+  ],
+  dogOfTheMonth: [
+    { name: "Home", path: "/" },
+    { name: "Dog of the Month", path: "/dog-of-the-month" },
+  ],
+  careers: [
+    { name: "Home", path: "/" },
+    { name: "Join Our Team", path: "/careers" },
+  ],
+  newsletter: [
+    { name: "Home", path: "/" },
+    { name: "Weekly Newsletter", path: "/newsletter" },
+  ],
+} as const;

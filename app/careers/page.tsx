@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import TallyForm from "@/components/TallyForm";
 import { IMG } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import { PAGE_BREADCRUMBS, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Join Our Team in Haymarket, VA",
@@ -21,6 +22,7 @@ export const metadata: Metadata = pageMetadata({
 export default function CareersPage() {
   return (
     <main id="main-content">
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.careers])} />
       <PageHero
         eyebrow="Now Hiring"
         title="Join Our Team"

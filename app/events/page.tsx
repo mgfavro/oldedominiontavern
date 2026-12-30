@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
+import AnswerSummary from "@/components/AnswerSummary";
+import FaqSection from "@/components/FaqSection";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import BookEventForm from "@/components/BookEventForm";
+import { EVENTS_FAQ, PAGE_SUMMARIES } from "@/lib/faq";
 import { IMG, EVENT_TYPES } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import {
+  PAGE_BREADCRUMBS,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  pageMetadata,
+} from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Groups & Private Events",
@@ -21,6 +30,8 @@ export const metadata: Metadata = pageMetadata({
 export default function EventsPage() {
   return (
     <main id="main-content">
+      <JsonLd data={faqJsonLd(EVENTS_FAQ)} />
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.events])} />
       <PageHero
         eyebrow="Gather"
         title={
@@ -33,6 +44,8 @@ export default function EventsPage() {
         image={IMG.events}
         imageAlt="Seared steak topped with herb butter at Olde Dominion Tavern"
       />
+
+      <AnswerSummary>{PAGE_SUMMARIES.events}</AnswerSummary>
 
       <section className="mx-auto grid max-w-[1240px] gap-16 px-6 py-20 md:grid-cols-2 md:px-8 md:py-24">
         <Reveal>
@@ -104,6 +117,8 @@ export default function EventsPage() {
           </Reveal>
         </div>
       </section>
+
+      <FaqSection items={EVENTS_FAQ} heading="Event questions" />
     </main>
   );
 }

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import TallyForm from "@/components/TallyForm";
 import { IMG } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import { PAGE_BREADCRUMBS, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Dog of the Month",
@@ -37,6 +38,7 @@ const STEPS: { title: string; copy: string }[] = [
 export default function DogOfTheMonthPage() {
   return (
     <main id="main-content">
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.dogOfTheMonth])} />
       <PageHero
         eyebrow="Good Boys & Girls"
         title="Dog of the Month"

@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerSummary from "@/components/AnswerSummary";
+import FaqSection from "@/components/FaqSection";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import { PAGE_SUMMARIES, RESERVATIONS_FAQ } from "@/lib/faq";
 import { site, IMG, IMG_SIZE } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import {
+  PAGE_BREADCRUMBS,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  pageMetadata,
+} from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Seating & Reservations",
@@ -21,6 +30,8 @@ export const metadata: Metadata = pageMetadata({
 export default function ReservationsPage() {
   return (
     <main id="main-content">
+      <JsonLd data={faqJsonLd(RESERVATIONS_FAQ)} />
+      <JsonLd data={breadcrumbJsonLd([...PAGE_BREADCRUMBS.reservations])} />
       <PageHero
         eyebrow="Seating"
         title="Reservations"
@@ -28,6 +39,8 @@ export default function ReservationsPage() {
         image={IMG.visit}
         imageAlt="Pan-seared salmon served over a salad at Olde Dominion Tavern"
       />
+
+      <AnswerSummary>{PAGE_SUMMARIES.reservations}</AnswerSummary>
 
       <section className="mx-auto max-w-[720px] px-6 py-20 text-center md:px-8 md:py-24">
         <Reveal>
@@ -81,6 +94,8 @@ export default function ReservationsPage() {
           ))}
         </div>
       </section>
+
+      <FaqSection items={RESERVATIONS_FAQ} heading="Seating questions" />
     </main>
   );
 }
