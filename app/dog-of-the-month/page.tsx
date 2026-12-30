@@ -4,12 +4,20 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import TallyForm from "@/components/TallyForm";
 import { IMG } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Dog of the Month",
   description:
     "Nominate your pup for Dog of the Month at Olde Dominion Tavern in Haymarket, VA. Our patio is always dog-friendly — submit a photo and your dog could be our next featured good boy or girl.",
-};
+  path: "/dog-of-the-month",
+  image: {
+    url: IMG.dogOfMonth,
+    width: 1170,
+    height: 980,
+    alt: "Wall of framed dog photos inside Olde Dominion Tavern",
+  },
+});
 
 const STEPS: { title: string; copy: string }[] = [
   {
@@ -28,12 +36,13 @@ const STEPS: { title: string; copy: string }[] = [
 
 export default function DogOfTheMonthPage() {
   return (
-    <main>
+    <main id="main-content">
       <PageHero
         eyebrow="Good Boys & Girls"
         title="Dog of the Month"
         subtitle="Our patio is always dog-friendly. Nominate your pup and they could be our next featured Dog of the Month."
         image={IMG.dogOfMonth}
+        imageAlt="Wall of framed dog photos inside Olde Dominion Tavern"
       />
 
       {/* INTRO + HOW IT WORKS */}

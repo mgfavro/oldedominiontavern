@@ -3,16 +3,24 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import BookEventForm from "@/components/BookEventForm";
 import { IMG, EVENT_TYPES } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Groups & Events",
+export const metadata: Metadata = pageMetadata({
+  title: "Groups & Private Events",
   description:
     "Host your next celebration at Olde Dominion Tavern in Haymarket, VA. Private party room for birthdays, corporate dinners, showers, and holiday parties.",
-};
+  path: "/events",
+  image: {
+    url: IMG.events,
+    width: 1169,
+    height: 980,
+    alt: "Seared steak topped with herb butter at Olde Dominion Tavern",
+  },
+});
 
 export default function EventsPage() {
   return (
-    <main>
+    <main id="main-content">
       <PageHero
         eyebrow="Gather"
         title={
@@ -23,6 +31,7 @@ export default function EventsPage() {
         }
         subtitle="A private room, a scratch kitchen, and a team that handles the details — so you can enjoy your own party."
         image={IMG.events}
+        imageAlt="Seared steak topped with herb butter at Olde Dominion Tavern"
       />
 
       <section className="mx-auto grid max-w-[1240px] gap-16 px-6 py-20 md:grid-cols-2 md:px-8 md:py-24">

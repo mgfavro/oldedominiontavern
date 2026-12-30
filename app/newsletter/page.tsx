@@ -3,21 +3,30 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import NewsletterForm from "@/components/NewsletterForm";
 import { IMG } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Weekly Newsletter",
   description:
     "Sign up for the Olde Dominion Tavern weekly newsletter in Haymarket, VA — get a $10 gift card, plus specials, events, and what's new at the tavern, sent straight to your inbox.",
-};
+  path: "/newsletter",
+  image: {
+    url: IMG.newsletter,
+    width: 1170,
+    height: 980,
+    alt: "Wall of framed dog photos inside Olde Dominion Tavern",
+  },
+});
 
 export default function NewsletterPage() {
   return (
-    <main>
+    <main id="main-content">
       <PageHero
         eyebrow="Stay in Touch"
         title="Weekly Newsletter"
         subtitle="$10 gift card for signing up, plus first look at specials and upcoming events — straight to your inbox!"
         image={IMG.newsletter}
+        imageAlt="Wall of framed dog photos inside Olde Dominion Tavern"
       />
 
       <section className="mx-auto max-w-[760px] px-6 py-20 md:px-8 md:py-24">

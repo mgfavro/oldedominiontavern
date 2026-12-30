@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { site, IMG } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Menus",
+export const metadata: Metadata = pageMetadata({
+  title: "Dinner, Brunch & Drink Menus",
   description:
     "Scratch-made American fare in Haymarket, VA. View our All Day, Brunch, and Drink menus.",
-};
+  path: "/menus",
+  image: {
+    url: IMG.menus,
+    width: 1024,
+    height: 682,
+    alt: "Brunch table with pancakes, Benedict, and chicken and waffles",
+  },
+});
 
 const MENUS: { title: string; note: string; href: string }[] = [
   { title: "Dinner Menu", note: "Starters, entrées, handhelds & more", href: "/all-day-menu.pdf" },
@@ -17,12 +25,13 @@ const MENUS: { title: string; note: string; href: string }[] = [
 
 export default function MenusPage() {
   return (
-    <main>
+    <main id="main-content">
       <PageHero
         eyebrow="From the Kitchen"
         title="Our Menus"
         subtitle="Made from scratch, served without fuss. Tap a menu below to view it."
         image={IMG.menus}
+        imageAlt="Brunch table with pancakes, Benedict, and chicken and waffles"
       />
 
       <section className="mx-auto max-w-[1000px] px-6 py-20 md:px-8 md:py-24">

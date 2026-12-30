@@ -4,6 +4,13 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import NewsletterCTA from "@/components/NewsletterCTA";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_TITLE,
+  SITE_URL,
+  siteJsonLd,
+} from "@/lib/seo";
 import { site } from "@/lib/site";
 
 // Display: Cinzel — the all-caps serif used across oldedominiontavern.com.
@@ -23,42 +30,36 @@ const sans = Montserrat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://oldedominiontavern.com",
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Olde Dominion Tavern | American Restaurant & Bar in Haymarket, VA",
+    default: DEFAULT_TITLE,
     template: "%s | Olde Dominion Tavern",
   },
-  description:
-    "Haymarket's neighborhood tavern in Dominion Valley — a made-from-scratch American kitchen. Burgers, steaks, seafood, weekend brunch, and a dog-friendly patio. Walk-ins welcome, order online, or host your event.",
+  description: DEFAULT_DESCRIPTION,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: SITE_URL }],
+  creator: site.name,
+  publisher: site.name,
+  category: "restaurant",
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Olde Dominion Tavern",
-    description:
-      "A made-from-scratch American kitchen in Haymarket, VA — steak and wine by night, burgers with the family, and a patio where the dog is always welcome.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: "/",
     type: "website",
-    images: [{ url: "/odt.png", width: 1350, height: 980, alt: "Olde Dominion Tavern" }],
+    siteName: site.name,
+    locale: "en_US",
+    images: [DEFAULT_OG_IMAGE],
   },
-};
-
-// Restaurant structured data — declares our Facebook & Instagram profiles
-// (via `sameAs`) so search engines and social crawlers link the site to them.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  name: site.name,
-  email: site.email,
-  telephone: site.phone.href.replace("tel:", ""),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.address.line1,
-    addressLocality: "Haymarket",
-    addressRegion: "VA",
-    postalCode: "20169",
-    addressCountry: "US",
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
   },
-  hasMap: site.mapUrl,
-  sameAs: [site.social.instagram, site.social.facebook],
 };
 
 export default function RootLayout({
@@ -69,9 +70,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body className="bg-void font-sans text-parchment antialiased">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}
         />
         <Nav />
         {children}

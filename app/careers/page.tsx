@@ -3,21 +3,30 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import TallyForm from "@/components/TallyForm";
 import { IMG } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Join Our Team",
+export const metadata: Metadata = pageMetadata({
+  title: "Join Our Team in Haymarket, VA",
   description:
     "Now hiring at Olde Dominion Tavern in Haymarket, VA. Apply to join our kitchen, bar, and front-of-house team — good people, made-from-scratch food, a great crew.",
-};
+  path: "/careers",
+  image: {
+    url: IMG.careers,
+    width: 1170,
+    height: 980,
+    alt: "Wall of framed dog photos inside Olde Dominion Tavern",
+  },
+});
 
 export default function CareersPage() {
   return (
-    <main>
+    <main id="main-content">
       <PageHero
         eyebrow="Now Hiring"
         title="Join Our Team"
         subtitle="Good food, good people, and a neighborhood that shows up. Tell us about yourself below."
         image={IMG.careers}
+        imageAlt="Wall of framed dog photos inside Olde Dominion Tavern"
       />
 
       <section className="mx-auto max-w-[760px] px-6 py-20 md:px-8 md:py-24">

@@ -3,20 +3,29 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { site, IMG, HOURS } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Visit",
+export const metadata: Metadata = pageMetadata({
+  title: "Visit & Hours in Haymarket, VA",
   description: `Find Olde Dominion Tavern at ${site.address.line1}, ${site.address.line2}. Hours, directions, and contact.`,
-};
+  path: "/visit",
+  image: {
+    url: IMG.visit,
+    width: 1350,
+    height: 980,
+    alt: "Pan-seared salmon served over a salad at Olde Dominion Tavern",
+  },
+});
 
 export default function VisitPage() {
   return (
-    <main>
+    <main id="main-content">
       <PageHero
         eyebrow="Find Us"
         title="Visit the Tavern"
         subtitle="In the heart of Dominion Valley. Walk-ins welcome — first come, first served."
         image={IMG.visit}
+        imageAlt="Pan-seared salmon served over a salad at Olde Dominion Tavern"
       />
 
       <section className="mx-auto grid max-w-[1240px] gap-16 px-6 py-20 md:grid-cols-2 md:px-8 md:py-24">

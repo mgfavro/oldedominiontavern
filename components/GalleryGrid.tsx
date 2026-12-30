@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Reveal from "@/components/Reveal";
+import { IMG_SIZE } from "@/lib/site";
 
 type Photo = { src: string; alt: string };
 
@@ -57,6 +58,8 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
               <img
                 src={photo.src}
                 alt={photo.alt}
+                width={IMG_SIZE[photo.src]?.width}
+                height={IMG_SIZE[photo.src]?.height}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
@@ -98,6 +101,8 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
           <img
             src={active.src}
             alt={active.alt}
+            width={IMG_SIZE[active.src]?.width}
+            height={IMG_SIZE[active.src]?.height}
             onClick={(e) => e.stopPropagation()}
             className="max-h-[85vh] max-w-[90vw] object-contain shadow-2xl"
           />

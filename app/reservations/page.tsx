@@ -2,22 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { site, IMG } from "@/lib/site";
+import { site, IMG, IMG_SIZE } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Reservations",
+export const metadata: Metadata = pageMetadata({
+  title: "Seating & Reservations",
   description:
     "Olde Dominion Tavern seats guests first come, first served. Groups of 9 or more can email for group booking.",
-};
+  path: "/reservations",
+  image: {
+    url: IMG.visit,
+    width: 1350,
+    height: 980,
+    alt: "Pan-seared salmon served over a salad at Olde Dominion Tavern",
+  },
+});
 
 export default function ReservationsPage() {
   return (
-    <main>
+    <main id="main-content">
       <PageHero
         eyebrow="Seating"
         title="Reservations"
         subtitle="Walk-ins welcome. Here's how we seat our guests."
         image={IMG.visit}
+        imageAlt="Pan-seared salmon served over a salad at Olde Dominion Tavern"
       />
 
       <section className="mx-auto max-w-[720px] px-6 py-20 text-center md:px-8 md:py-24">
@@ -62,6 +71,8 @@ export default function ReservationsPage() {
                 <img
                   src={photo.src}
                   alt={photo.alt}
+                  width={IMG_SIZE[photo.src]?.width}
+                  height={IMG_SIZE[photo.src]?.height}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
